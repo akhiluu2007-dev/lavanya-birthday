@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday Lavanya 🌹</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0; color:#fff1f4; text-align:center;
+ font-family:Poppins,sans-serif;
+ background:linear-gradient(145deg,#260b20,#632342,#a64d68);
+ min-height:100vh; overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.heart{
+ position:absolute;bottom:-30px;animation:floatUp linear forwards;
+ opacity:.7;pointer-events:none
+}
+@keyframes floatUp{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+section{padding:65px 20px;position:relative;z-index:1}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.tag{letter-spacing:5px;font-size:11px;color:#ffd4df}
+h1{
+ font-family:'Great Vibes',cursive;
+ font-size:clamp(65px,13vw,110px);
+ color:#ffd1df;margin:15px 0;
+ text-shadow:0 0 30px #ff9cbb;
+}
+h2{font-family:'Playfair Display',serif;font-size:32px}
+p{line-height:1.9;color:#f9dce5}
+button{
+ background:linear-gradient(135deg,#ffb6cc,#e77c9d);
+ color:#48152d;border:0;padding:15px 28px;
+ border-radius:40px;font-size:14px;font-weight:600;
+ cursor:pointer;margin:12px;box-shadow:0 5px 25px #f48bab55;
+ transition:.3s;
+}
+button:hover{transform:scale(1.07)}
+.card{
+ max-width:650px;margin:25px auto;padding:35px 25px;
+ border:1px solid #ffffff35;border-radius:25px;
+ background:#ffffff12;backdrop-filter:blur(12px);
+ box-shadow:0 15px 50px #16051255;
+}
+.big{font-size:65px}
+.cake{font-size:85px;animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+.letter{
+ display:none;text-align:left;white-space:pre-line;
+ font-family:'Playfair Display',serif;
+ font-size:17px;color:#ffe4eb;line-height:2;
+}
+#surprise{display:none;font-size:23px;color:#ffd1df;font-family:'Great Vibes',cursive}
+footer{padding:35px;color:#f4bdce;font-size:12px}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<section class="hero">
+ <div class="tag">A LITTLE WORLD MADE JUST FOR YOU ✨</div>
+ <div class="big">🌹🦋🌹</div>
+ <p>Today is not an ordinary day...</p>
+ <h1>Lavanya</h1>
+ <h2>is turning 20! 🎂</h2>
+ <p>A new chapter, a thousand dreams, and endless reasons to smile.</p>
+ <button onclick="document.getElementById('celebrate').scrollIntoView({behavior:'smooth'})">
+ Open Your Birthday Surprise 💌
+ </button>
+ <p>↓ A little magic awaits ↓</p>
+</section>
+
+<section id="celebrate">
+ <div class="tag">CHAPTER 20 BEGINS</div>
+ <h2>Happy 20th Birthday! 💗</h2>
+ <div class="card">
+  <div class="cake">🎂</div>
+  <h2>Twenty looks beautiful on you!</h2>
+  <p>May your 20th year be filled with unexpected happiness,
+  beautiful memories, big dreams and little moments
+  that make your heart feel full.</p>
+  <button onclick="celebration()">Make a Wish! ✨</button>
+ </div>
+</section>
+
+<section>
+ <div class="tag">A MESSAGE FROM THE HEART</div>
+ <h2>A Little Birthday Letter 💌</h2>
+ <div class="card">
+  <div class="big">💐</div>
+  <p>Dear Lavanya,</p>
+  <button onclick="openLetter()" id="letterBtn">Open Your Letter 💗</button>
+  <div class="letter" id="letter">
+My dearest Lavanya,
+
+Happy 20th Birthday! ❤️
+
+I hope you always remember how special you are.
+You deserve every beautiful thing life has to offer.
+
+May this new chapter bring you laughter that never ends,
+dreams that come true, adventures worth remembering,
+and people who make you feel loved every single day.
+
+Never stop being your wonderful self.
+Keep smiling, keep shining, and keep chasing everything
+your heart wishes for.
+
+Here's to 20 years of you, and countless beautiful
+memories still waiting to happen!
+
+With lots of love,
+Your Best Friend 🌹
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="tag">ONE LAST SURPRISE</div>
+ <h2>There's More Magic! 🎁</h2>
+ <div class="card">
+  <div class="big">🎀</div>
+  <p>Ready for one more little surprise?</p>
+  <button onclick="reveal()">Click for a Surprise 💝</button>
+  <div id="surprise">
+   You are one of life's most beautiful gifts, Lavanya! 💗
+   <br><br>
+   Happy 20th Birthday, Superstar! 🌹✨
+   <div class="big">🎉🥳💖</div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ Made with love, just for Lavanya 🌷<br>
+ HAPPY 20TH BIRTHDAY! 
+</footer>
+
+<script>
+function floatHeart(){
+ const el=document.createElement('div');
+ el.className='heart';
+ el.innerHTML=['💗','💕','🌸','✨','🌹'][Math.floor(Math.random()*5)];
+ el.style.left=Math.random()*100+'%';
+ el.style.fontSize=(15+Math.random()*20)+'px';
+ el.style.animationDuration=(5+Math.random()*6)+'s';
+ document.getElementById('stars').appendChild(el);
+ setTimeout(()=>el.remove(),11000);
+}
+setInterval(floatHeart,450);
+
+function openLetter(){
+ const letter=document.getElementById('letter');
+ letter.style.display=letter.style.display==='block'?'none':'block';
+ document.getElementById('letterBtn').innerText=
+ letter.style.display==='block'?'Close Letter 💌':'Open Your Letter 💗';
+}
+
+function reveal(){
+ document.getElementById('surprise').style.display='block';
+ celebration();
+}
+function celebration(){
+ for(let i=0;i<65;i++){
+  const el=document.createElement('div');
+  el.innerHTML=['🎉','💖','✨','🌹','🎊'][Math.floor(Math.random()*5)];
+  el.style.position='fixed';
+  el.style.left=Math.random()*100+'vw';
+  el.style.top='-30px';
+  el.style.fontSize='25px';
+  el.style.zIndex='10';
+  el.style.pointerEvents='none';
+  document.body.appendChild(el);
+  const duration=2000+Math.random()*2500;
+  el.animate([
+   {transform:'translateY(0) rotate(0deg)',opacity:1},
+   {transform:`translateY(${innerHeight+100}px) rotate(650deg)`,opacity:0}
+  ],{duration:duration});
+  setTimeout(()=>el.remove(),duration);
+ }
+}
+</script>
+</body>
+</html>
